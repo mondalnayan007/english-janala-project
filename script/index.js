@@ -100,22 +100,10 @@ const loadLevelWords = (id)=>{
 
 }
 
-function pronounceWord(wordEn, wordBn) {
-  const voices = window.speechSynthesis.getVoices();
-
-  // English
-  const utteranceEn = new SpeechSynthesisUtterance(wordEn);
-  utteranceEn.lang = "en-US";
-
-  // Bangla fallback (English voice)
-  const utteranceBn = new SpeechSynthesisUtterance(wordBn);
-  utteranceBn.lang = "en-US"; // Windows 10 এ কোনো bn voice না থাকলে fallback
-
-  utteranceEn.onend = () => {
-    window.speechSynthesis.speak(utteranceBn);
-  };
-
-  window.speechSynthesis.speak(utteranceEn);
+function pronounceWord(word) {
+  const utterance = new SpeechSynthesisUtterance(word);
+  utterance.lang = "en-EN"; // English
+  window.speechSynthesis.speak(utterance);
 }
 
 
@@ -147,7 +135,7 @@ const displayWord =(words) => {
                 <div class="text-2xl font-bold text-gray-700 mt-3">"${word.meaning ?  word.meaning : "অর্থ পাওয়া যায়নি 😭" }/ ${word.pronunciation? word.pronunciation :"pronounciation পাওয়া যায়নি 😭"}"</div>
                 <div class="buttons flex items-end  justify-between  mt-20 ">
                     <button onclick="loadWordDetails(${word.id})" class="bg-[#e8f4ff] p-3 rounded-lg cursor-pointer"><i class="fa-solid fa-circle-info text-lg"></i></button>
-                    <button onClick=" pronounceWord('${word.word}' , '${word.meaning}')" class="bg-[#e8f4ff] p-3 rounded-lg cursor-pointer"><i class="fa-solid fa-volume-high text-lg"></i></button>
+                    <button onClick=" pronounceWord('${word.word}')" class="bg-[#e8f4ff] p-3 rounded-lg cursor-pointer"><i class="fa-solid fa-volume-high text-lg"></i></button>
                 </div>
            </div>
     
